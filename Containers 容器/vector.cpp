@@ -30,7 +30,7 @@ int main(){
   v3.push_back(40);
   v3.emplace_back(50);//直接在后面加地址,更快
 
-  cout<<v3[-1];//可以访问整个vector，包括size、data等
+  cout<<v3[-1];//[]可以访问整个vector，包括size、data等
   cout<<v3.at(0);//.at()只能访问data的元素
   //resize
   v3.resize(3);//只保留v3前三个元素,v3={10,20,30,40,50}
