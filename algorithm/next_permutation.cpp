@@ -3,7 +3,6 @@
 //自动去重，不会生成重复数据
 
 //基本用法
-、、、cpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -16,15 +15,14 @@ int main() {
         cout << '\n';
     } while (next_permutation(a.begin(), a.end()));
 
-return 0;
-}
-//输出：
+/*输出：
 1 2 3
 1 3 2
 2 1 3
 2 3 1
 3 1 2
 3 2 1
+    */
 
 //字符串也能用
 string s = "abc";
@@ -32,11 +30,14 @@ sort(s.begin(), s.end());
 do {
     cout << s << '\n';
 } while (next_permutation(s.begin(), s.end()));
-//输出：
+/*输出：
 abc
 acb
 bac
 bca
 cab
 cba
-
+*/
+    
+return 0;
+}
