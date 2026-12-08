@@ -36,7 +36,7 @@ int main(){
 }
 
 
-### 10.3 双端队列 deque
+### 10.2 双端队列 deque
 $stack$ 和 $queue$ 的底层容器，支持两头的插入删除。内部是指针数组。
 ```cpp
 #include<bits/stdc++.h>
@@ -70,4 +70,53 @@ int main()
     dq.erase(dq.begin()+2);//删除下标2位置元素25,{10,20,30,40}
     for(auto& i:dq){}//迭代器 i=[10,20,30,40]
 }
-```
+
+
+
+### 10.3 优先队列 priority_queue
+
+#include <bits/stdc++.h>
+using namespace std;
+
+priority_queue<int> q;      // 默认大根堆
+q.push(3);
+q.push(1);
+q.push(5);
+cout << q.top();            // 5，只能看堆顶
+q.pop();                    // 弹出 5，无返回值
+cout << q.size();
+cout << q.empty();          // 返回 bool
+
+priority_queue<int, vector<int>, greater<int>> pq;   // 小根堆
+
+//例题
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main(){
+    vector<int> a={3,7,17,29,53};
+    int n=20220;
+    priority_queue<long long,vector<long long>,greater<long long>> pq;
+    unordered_set<long long> seen;//unordered_set不排序
+
+    pq.push(1);
+    seen.insert(1);
+    long long ugly=0;
+    for(int i=0;i<n;i++){
+        ugly=pq.top();
+        pq.pop();
+        for(int p:a){
+            long long next=ugly*p;
+            if(seen.find(next)==seen.end()){
+                pq.push(next);
+                seen.insert(next);
+            }
+        }
+    }
+
+    cout<<ugly<<endl;
+
+    return 0;
+}
+
